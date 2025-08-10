@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Blood Donation Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at center, #ffe6e6, #ffcccc);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #d32f2f;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+    .back-button:hover {
+      background: #b71c1c;
+    }
+    .login-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      width: 320px;
+      text-align: center;
+    }
+    .login-container h2 {
+      color: #d32f2f;
+      margin-bottom: 20px;
+    }
+    .login-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .login-container button {
+      width: 100%;
+      background-color: #d32f2f;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .login-container button:hover {
+      background-color: #b71c1c;
+    }
+    .google-btn {
+      background-color: #4285f4;
+      margin-top: 15px;
+    }
+    .google-btn:hover {
+      background-color: #3367d6;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-button">← Back to Main Site</a>
+
+  <div class="login-container">
+    <h2>User Login</h2>
+    <form onsubmit="return loginUser()">
+      <input type="text" placeholder="Username" id="username" required>
+      <input type="password" placeholder="Password" id="password" required>
+      <button type="submit">Login</button>
+      <button type="button" class="google-btn" onclick="continueWithGoogle()">Continue with Google</button>
+    </form>
+  </div>
+
+  <script>
+    function loginUser() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      if (username === "admin" && password === "blood123") {
+        alert("Login successful!");
+      } else {
+        alert("Invalid credentials. Try again.");
+      }
+      return false;
+    }
+
+    function continueWithGoogle() {
+      alert("Google login is currently unavailable in demo mode.");
+    }
+  </script>
+
+</body>
+</html>

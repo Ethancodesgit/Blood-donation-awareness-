@@ -1,0 +1,375 @@
+<
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Hub - Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Modernized CSS for a cleaner look and feel */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #e74c3c;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        header p {
+            margin-top: 5px;
+            font-size: 1.1em;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            position: relative;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px 15px;
+            display: block;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #c0392b;
+        }
+
+        /* Dropdown Menu Styles */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            min-width: 200px;
+            top: 100%;
+            left: 0;
+        }
+
+        .dropdown-menu a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Main Content Container and Quiz Styles */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #b30000;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .options label {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .options label:hover {
+            color: #e74c3c;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            background-color: #d10000;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #b30000;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 30px;
+            font-weight: bold;
+            color: #006600;
+            font-size: 20px;
+            text-align: center;
+            padding: 15px;
+            border: 2px dashed #006600;
+            border-radius: 8px;
+        }
+
+        /* News Section */
+        .section {
+            margin: 40px auto;
+            max-width: 900px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .news-container iframe {
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Blood Donation Hub</h1>
+        <p>Test your knowledge and become a blood hero!</p>
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="quiz.html" class="active"><i class="fas fa-question-circle"></i> Quiz</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Resources <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" id="quiz-container">
+        </div>
+
+    <section class="section" id="news">
+        <div class="container">
+            <h2>Latest News on Blood Donation</h2>
+            <div class="news-container">
+                <iframe src="https://www.medicalnewstoday.com/articles/319366" width="100%" height="500" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Quiz Data and Logic 
+        const questions = [
+            {
+                q: "How often can a healthy adult donate whole blood?",
+                options: ["Every week", "Every 3 months", "Every 6 months"],
+                answer: 1
+            },
+            {
+                q: "Which blood type is the universal donor?",
+                options: ["AB+", "O-", "A+"],
+                answer: 1
+            },
+            {
+                q: "How long does a blood donation typically take?",
+                options: ["5 minutes", "10 minutes", "30 minutes"],
+                answer: 2
+            },
+            {
+                q: "What is the minimum age to donate blood in most countries?",
+                options: ["16", "18", "21"],
+                answer: 1
+            },
+            {
+                q: "Which component of blood helps in clotting?",
+                options: ["Plasma", "Platelets", "Red cells"],
+                answer: 1
+            },
+            {
+                q: "How much blood is typically taken during a donation?",
+                options: ["250 ml", "500 ml", "1 liter"],
+                answer: 1
+            },
+            {
+                q: "Which blood component carries oxygen?",
+                options: ["White cells", "Red cells", "Platelets"],
+                answer: 1
+            },
+            {
+                q: "How long does it take for the body to replace donated blood?",
+                options: ["1 day", "1 week", "2 months"],
+                answer: 1
+            },
+            {
+                q: "Can you donate blood if you have a cold?",
+                options: ["Yes", "No", "Only if mild"],
+                answer: 1
+            },
+            {
+                q: "Which blood type is the universal recipient?",
+                options: ["O+", "AB+", "B-"],
+                answer: 1
+            },
+            {
+                q: "What should you do before donating blood?",
+                options: ["Skip meals", "Drink water", "Exercise heavily"],
+                answer: 1
+            },
+            {
+                q: "How often can platelets be donated?",
+                options: ["Every 2 weeks", "Every 3 months", "Once a year"],
+                answer: 0
+            },
+            {
+                q: "What is hemoglobin's role in blood?",
+                options: ["Fight infection", "Carry oxygen", "Clot blood"],
+                answer: 1
+            },
+            {
+                q: "Can you donate blood after getting a tattoo?",
+                options: ["Yes, immediately", "After 1 week", "After 6 months"],
+                answer: 2
+            },
+            {
+                q: "Which organ produces blood cells?",
+                options: ["Liver", "Bone marrow", "Heart"],
+                answer: 1
+            },
+            {
+                q: "What color is oxygen-rich blood?",
+                options: ["Blue", "Dark red", "Bright red"],
+                answer: 2
+            },
+            {
+                q: "Can vegetarians donate blood?",
+                options: ["Yes", "No", "Only if they eat dairy"],
+                answer: 0
+            },
+            {
+                q: "What is plasma mostly made of?",
+                options: ["Water", "Protein", "Iron"],
+                answer: 0
+            },
+            {
+                q: "What is the shelf life of donated red blood cells?",
+                options: ["7 days", "42 days", "90 days"],
+                answer: 1
+            },
+            {
+                q: "What is the universal plasma donor type?",
+                options: ["AB", "O", "A"],
+                answer: 0
+            }
+        ];
+
+        const container = document.getElementById("quiz-container");
+
+        // Function to render the quiz questions
+        function renderQuiz() {
+            questions.forEach((item, index) => {
+                const qDiv = document.createElement("div");
+                qDiv.className = "question";
+                qDiv.innerHTML = `<h2>${index + 1}. ${item.q}</h2><div class="options"></div>`;
+                
+                const optionsDiv = qDiv.querySelector('.options');
+                item.options.forEach((opt, i) => {
+                    const label = document.createElement("label");
+                    const input = document.createElement("input");
+                    input.type = "radio";
+                    input.name = `q${index}`;
+                    input.value = i;
+                    
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(opt));
+                    optionsDiv.appendChild(label);
+                });
+                container.appendChild(qDiv);
+            });
+
+            const submitBtn = document.createElement("button");
+            submitBtn.textContent = "Submit Answers";
+            submitBtn.onclick = checkAnswers;
+            container.appendChild(submitBtn);
+
+            const resultDiv = document.createElement("div");
+            resultDiv.className = "result";
+            resultDiv.id = "result";
+            container.appendChild(resultDiv);
+        }
+
+        // Function to check answers and display the score
+        function checkAnswers() {
+            let score = 0;
+            questions.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && parseInt(selected.value) === q.answer) {
+                    score++;
+                }
+            });
+            document.getElementById("result").textContent = `You got ${score} out of ${questions.length} correct!`;
+        }
+
+        // Initialize the quiz when the page loads
+        renderQuiz();
+    </script>
+
+</body>
+</html>

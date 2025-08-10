@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registered Donors</title>
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background: linear-gradient(to right, #ffe6e6, #ffcccc); min-height: 100vh;">
+
+  <!-- Header -->
+  <div style="text-align: center; padding: 20px;">
+    <h1 style="color: #cc0000;">Registered Donors</h1>
+    <a href="index.html" style="color: red; font-size: 16px; text-decoration: none;">← Back to Main Site</a>
+  </div>
+
+  <!-- Donor List Container -->
+  <div style="max-width: 700px; margin: auto; background-color: white; border-radius: 10px; padding: 30px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
+    <div id="donorList" style="margin-top: 20px;"></div>
+  </div>
+
+  <!-- JS: Auto-load donors from localStorage -->
+  <script>
+    const donorList = JSON.parse(localStorage.getItem('donors')) || [];
+    const container = document.getElementById('donorList');
+
+    if (donorList.length === 0) {
+      container.innerHTML = "<p style='text-align:center; color: gray;'>No donors registered yet.</p>";
+    } else {
+      donorList.forEach((donor, i) => {
+        const card = document.createElement("div");
+        card.style.border = "1px solid #ccc";
+        card.style.borderRadius = "10px";
+        card.style.padding = "15px";
+        card.style.margin = "10px 0";
+        card.innerHTML = `
+          <strong>#${i + 1}</strong><br>
+          <strong>Name:</strong> ${donor.name}<br>
+        
+          <strong>Blood Group:</strong> ${donor.bloodType}<br>
+          <strong>Phone:</strong> ${donor.contact}
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+
+</body>
+</html>

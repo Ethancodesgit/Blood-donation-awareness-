@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Blood Bank Locator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            /* Changed background to a soft, donation-themed gradient */
+            background: linear-gradient(to right, #ffeded, #ffffff);
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Back Button Container */
+        .back-button-container {
+            text-align: center;
+            background-color: #ffe6e6; /* Softer red/pink background */
+            padding: 20px;
+        }
+
+        /* Back Button */
+        .back-button {
+            /* Changed color to a deep red often associated with blood donation */
+            background: #c0392b; 
+            color: #fff;
+            font-size: 16px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: background 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-button:hover {
+            background: #a92f23;
+        }
+
+        /* Header */
+        header {
+            /* Changed header color to a stronger, reassuring red */
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden; /* Ensures image stays within bounds if we add one */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+        
+        .header-icon {
+            /* Stylized blood drop icon for the header */
+            font-size: 45px;
+            margin-right: 15px;
+            color: white; 
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-container {
+            max-width: 600px;
+            width: 100%;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .search-container h2 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #c0392b; /* Thematic color for headings */
+        }
+
+        #searchLocation {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box; 
+        }
+
+        .search-button {
+            /* Thematic button color */
+            background-color: #e74c3c;
+            color: white;
+            font-size: 16px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-button:hover {
+            background-color: #c0392b;
+        }
+
+        #bankResults {
+            margin-top: 30px;
+        }
+
+        /* Blood Bank Result Card */
+        .bank-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            text-align: left;
+            border-left: 5px solid #e74c3c; /* Added thematic border */
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .bank-card h3 {
+            margin: 0 0 10px;
+            color: #e74c3c;
+        }
+
+        .bank-card p {
+            margin: 5px 0;
+        }
+
+        .result-icon {
+            color: #e74c3c;
+            font-size: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-button-container">
+        <button onclick="window.location.href='index.html'" class="back-button">
+            <i class="fas fa-home"></i> Back to Main Website
+        </button>
+    </div>
+
+    <header>
+        <h1><i class="fas fa-tint header-icon"></i> Blood Bank Locator 🩸</h1>
+    </header>
+
+    <section class="search-section">
+        <div class="search-container">
+            <h2>Search for Blood Banks</h2>
+            <input type="text" id="searchLocation" placeholder="Enter City or State" />
+            <button onclick="locateBanks()" class="search-button">
+                <i class="fas fa-search"></i> 🔍 Search <i class="fas fa-tint"></i>
+            </button>
+            <div id="bankResults"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Blood Donation Awareness</p>
+    </footer>
+
+    <script>
+        function locateBanks() {
+            const locationInput = document.getElementById("searchLocation");
+            const location = locationInput.value.trim().toLowerCase();
+            const resultDiv = document.getElementById("bankResults");
+
+            // Comprehensive Mock data (Retained from original file)
+            const mockBanks = [
+                // Previous mock banks
+                { name: "Apollo Blood Bank", city: "Chennai", contact: "+91 44 2845 0000", types: ["A+", "O-", "B+"] },
+                { name: "Red Ribbon Centre", city: "Delhi", contact: "+91 11 2345 6789", types: ["AB+", "A-", "O+"] },
+                { name: "LifeLine Bank", city: "Mumbai", contact: "+91 22 2456 7890", types: ["B-", "O-", "AB-"] },
+                { name: "Cherthala Govt Hospital", city: "Cherthala", contact: "+91 478 2876 543", types: ["A+", "B+", "O+"] },
+
+                // Andaman & Nicobar Islands
+                { name: "Blood Bank, G.B. Pant Hospital", city: "Port Blair", contact: "+91 3192 234567", types: ["A+", "B+", "O+", "AB-"] },
+
+                // Andhra Pradesh (Note: Some cities listed are now in Telangana)
+                { name: "Government Maternity Hospital", city: "Hyderabad", contact: "+91 40 2789 1234", types: ["A+", "O-"] },
+                { name: "MNJ Cancer Hospital", city: "Hyderabad", contact: "+91 40 2780 4567", types: ["All Types"] },
+                { name: "Niloufer Hospital", city: "Hyderabad", contact: "+91 40 2781 5678", types: ["B+", "O+"] },
+                { name: "GGH Medical College", city: "Kurnool", contact: "+91 8518 290123", types: ["O+", "A-"] },
+                { name: "Victoria Hospital for Children", city: "Vishakapatnam", contact: "+91 891 2789 101", types: ["AB+", "O-"] },
+                { name: "HQs Hospital", city: "Chittoor", contact: "+91 8572 234567", types: ["A+", "B+"] },
+                { name: "University Hospital", city: "Vijayawada", contact: "+91 866 2445 678", types: ["O+", "A+"] },
+                { name: "District Hospital", city: "Cuddapah", contact: "+91 8562 256789", types: ["B-", "O-"] },
+                { name: "District Hospital", city: "Machilipatnam", contact: "+91 8672 267890", types: ["A+", "AB+"] },
+                { name: "District Hospital", city: "Eluru", contact: "+91 8812 278901", types: ["A-", "B-"] },
+                { name: "GGH", city: "Ananthapur", contact: "+91 8554 289012", types: ["O+", "AB+"] },
+                { name: "Indian Red Cross Society", city: "Hyderabad", contact: "+91 40 2701 2345", types: ["All Types"] },
+
+                // Kerala
+                { name: "Medical College Hospital", city: "Trivandrum", contact: "+91 471 2555 123", types: ["A+", "B+", "O+"] },
+                { name: "IMA Blood Bank", city: "Ernakulam", contact: "+91 484 2666 456", types: ["O+", "AB+"] },
+                { name: "Medical College Hospital", city: "Calicut", contact: "+91 495 2777 789", types: ["A-", "B-"] },
+                { name: "Medical College Hospital", city: "Kottayam", contact: "+91 481 2888 123", types: ["O+", "B+"] },
+                { name: "Shri Chitra Tirunal Institute", city: "Trivandrum", contact: "+91 471 2999 456", types: ["A+", "O-"] },
+                { name: "Medical College", city: "Thrissur", contact: "+91 487 2333 789", types: ["AB+", "O+"] },
+                { name: "Medical College Hospital", city: "Alappuzha", contact: "+91 477 2444 123", types: ["A+", "B+"] },
+                { name: "Academy of Medical Sciences", city: "Pariyaram", contact: "+91 497 2555 456", types: ["All Types"] },
+                { name: "District Hospital", city: "Kollam", contact: "+91 474 2666 789", types: ["O-", "A-"] },
+                { name: "General Hospital", city: "Trivandrum", contact: "+91 471 2777 123", types: ["A+", "O+"] },
+                { name: "Women & Children Hospital", city: "Thycaud", contact: "+91 471 2888 456", types: ["B+", "AB+"] },
+                { name: "District Hospital", city: "Manjeri", contact: "+91 483 2999 789", types: ["O+"] },
+                { name: "General Hospital", city: "Ernakulam", contact: "+91 484 2000 123", types: ["A+", "B+"] },
+                { name: "General Hospital", city: "Kozhikode", contact: "+91 495 2111 456", types: ["O+", "A-"] },
+                { name: "District Hospital", city: "Cannanore", contact: "+91 460 2222 789", types: ["AB-", "O-"] },
+                { name: "District Hospital", city: "Trichur", contact: "+91 487 2333 123", types: ["A+", "B+"] },
+                { name: "Taluk HQ Hospital", city: "Perinthalmanna", contact: "+91 4933 2444 456", types: ["O+"] },
+                { name: "District Hospital", city: "Palghat", contact: "+91 491 2555 789", types: ["A+", "B+"] },
+
+                // Lakshadweep
+                { name: "Indira Gandhi Hospital", city: "Lakshadweep", contact: "+91 4896 2666 123", types: ["O+", "A+"] },
+
+                // Madhya Pradesh
+                { name: "MGM Medical College", city: "Indore", contact: "+91 731 2789 012", types: ["A+", "B+", "O+"] },
+                { name: "Hamidia Hospital and Medical College", city: "Bhopal", contact: "+91 755 2890 123", types: ["AB+", "O-"] },
+                { name: "Medical College", city: "Gwalior", contact: "+91 751 2901 234", types: ["A-", "B-"] },
+                { name: "Medical College", city: "Rewa", contact: "+91 7662 201234", types: ["O+"] },
+                { name: "N.S.C. Bose Medical College", city: "Jabalpur", contact: "+91 761 2123 456", types: ["A+", "B+"] },
+                { name: "Bhopal Memorial Hospital & Research Centre", city: "Bhopal", contact: "+91 755 2234 567", types: ["All Types"] },
+                { name: "District Hospital", city: "Ujjain", contact: "+91 734 2345 678", types: ["O+", "A+"] },
+                { name: "District Hospital", city: "Sagar", contact: "+91 7582 245678", types: ["B+", "AB+"] },
+                { name: "District Hospital", city: "Chhindwada", contact: "+91 7162 256789", types: ["O-", "A-"] },
+                { name: "District Hospital", city: "Barwani", contact: "+91 7290 267890", types: ["A+", "B+"] },
+                { name: "District Hospital", city: "Khargone", contact: "+91 7282 278901", types: ["O+", "AB+"] },
+                { name: "District Hospital", city: "Vidisha", contact: "+91 7592 289012", types: ["A+", "B+"] },
+                { name: "District Hospital", city: "Shahdol", contact: "+91 7652 290123", types: ["O+", "A-"] },
+                { name: "District Hospital", city: "Mandsaur", contact: "+91 7421 201234", types: ["B+", "O-"] },
+                { name: "District Hospital", city: "Ratlam", contact: "+91 7412 212345", types: ["AB+", "A-"] },
+
+                // Maharashtra
+                { name: "General Hospital", city: "Pune", contact: "+91 20 2345 6789", types: ["A+", "B+", "O+"] },
+                { name: "Civil Hospital", city: "Ahmednagar", contact: "+91 241 2456 7890", types: ["O+", "A+"] },
+                { name: "General Hospital", city: "Solapur", contact: "+91 217 2567 8901", types: ["B-", "O-"] },
+                { name: "General Hospital", city: "Nasik", contact: "+91 253 2678 9012", types: ["A+", "AB+"] },
+                { name: "Civil Hospital", city: "Sangli", contact: "+91 233 2789 0123", types: ["O+", "B+"] },
+                { name: "Civil Hospital", city: "Thane", contact: "+91 22 2890 1234", types: ["A+", "O-"] },
+                { name: "Civil Hospital", city: "Satara", contact: "+91 2162 2901 234", types: ["B+", "AB+"] },
+                { name: "Civil Hospital, Govt. Medical College", city: "Akola", contact: "+91 724 2012 345", types: ["O+", "A+"] },
+                { name: "Government Hospital", city: "Ullhasnagar", contact: "+91 251 2123 456", types: ["A-", "B-"] },
+                { name: "Cama and Albless Hospital", city: "Mumbai", contact: "+91 22 2234 5678", types: ["All Types"] },
+                { name: "GT Hospital", city: "Mumbai", contact: "+91 22 2345 6789", types: ["A+", "O+"] },
+                { name: "Rajawadi Hospital", city: "Mumbai", contact: "+91 22 2456 7890", types: ["B+", "O-"] },
+                { name: "St. George’s Hospital", city: "Mumbai", contact: "+91 22 2567 8901", types: ["A+", "B+"] },
+                { name: "Nanavati Hospital", city: "Mumbai", contact: "+91 22 2678 9012", types: ["AB+", "O+"] },
+                { name: "Harilal Bhagvati Hospital", city: "Mumbai", contact: "+91 22 2789 0123", types: ["A+", "O-"] },
+                { name: "Cooper Hospital", city: "Mumbai", contact: "+91 22 2890 1234", types: ["B+", "AB-"] },
+                { name: "KB Bhabha Hospital", city: "Mumbai", contact: "+91 22 2901 2345", types: ["O+", "A-"] },
+                { name: "Indian Red Cross Society", city: "Nanded", contact: "+91 2462 2012 345", types: ["All Types"] },
+
+                // Manipur
+                { name: "RIMS", city: "Imphal", contact: "+91 385 2445 678", types: ["A+", "B+", "O+"] },
+                { name: "Jawaharlal Nehru Hospital", city: "Imphal", contact: "+91 385 2556 789", types: ["AB+", "O-"] },
+
+                // Meghalaya
+                { name: "Pasteur Institute", city: "Shillong", contact: "+91 364 2667 890", types: ["A+", "B+", "O+"] },
+                { name: "NEIGRIHMS", city: "Shillong", contact: "+91 364 2778 901", types: ["O+", "A-"] },
+
+                // Mizoram
+                { name: "Government Hospital", city: "Aizwal", contact: "+91 389 2889 012", types: ["A+", "B+", "O+"] },
+                { name: "Civil Hospital", city: "Lunglei", contact: "+91 372 2990 123", types: ["O+", "AB-"] },
+
+                // Nagaland
+                { name: "Naga Hospital", city: "Kohima", contact: "+91 370 2001 234", types: ["A+", "B+"] },
+                { name: "Civil Hospital", city: "Dimapur", contact: "+91 3862 2112 345", types: ["O+", "A-"] },
+                { name: "Imkonglemba Memorial Hospital", city: "Mokokchung", contact: "+91 369 2223 456", types: ["B+", "AB+"] },
+                { name: "Mon Civil Hospital", city: "Mon", contact: "+91 3862 2334 567", types: ["O+", "A+"] },
+                { name: "Civil Hospital", city: "Phek", contact: "+91 3862 2445 678", types: ["A-", "B-"] },
+                { name: "Civil Hospital", city: "Wokha", contact: "+91 3862 2556 789", types: ["O+", "AB+"] },
+                { name: "Civil Hospital", city: "Zunheboto", contact: "+91 3862 2667 890", types: ["A+", "B+"] },
+                { name: "Civil Hospital", city: "Tuensang", contact: "+91 3862 2778 901", types: ["O+", "A-"] },
+
+                // Odisha
+                { name: "Central Red Cross Blood Bank", city: "Bhubaneshwar", contact: "+91 674 2345 678", types: ["A+", "B+", "O+"] },
+                { name: "Indian Red Cross Blood Bank", city: "Cuttack", contact: "+91 671 2456 789", types: ["AB+", "O-"] },
+                { name: "ORC Blood Bank", city: "Angul", contact: "+91 6764 2567 890", types: ["A+", "B+"] },
+                { name: "MKCG Medical College", city: "Berhampur", contact: "+91 680 2678 901", types: ["O+", "A-"] },
+                { name: "VSS Medical College", city: "Burla", contact: "+91 663 2789 012", types: ["B+", "AB-"] },
+                { name: "SCB Medical College", city: "Cuttack", contact: "+91 671 2890 123", types: ["A+", "O+"] },
+                { name: "District Hospital", city: "Puri", contact: "+91 6752 2901 234", types: ["O-", "A-"] },
+                { name: "District Hospital", city: "Nawangapur", contact: "+91 6858 2012 345", types: ["A+", "B+"] },
+                { name: "District Hospital", city: "Balasore", contact: "+91 6782 2123 456", types: ["O+", "AB+"] },
+                { name: "District Hospital", city: "Keonjhar", contact: "+91 6766 2234 567", types: ["A+", "B+"] },
+                { name: "Municipal Hospital", city: "Bhubaneshwar", contact: "+91 674 2345 678", types: ["O+", "A-"] },
+                { name: "Govt. Hospital", city: "Rourkela", contact: "+91 661 2456 789", types: ["B+", "O-"] },
+                { name: "SDH", city: "Patnagarh", contact: "+91 6833 2567 890", types: ["AB+", "A-"] },
+
+                // Puducherry
+                { name: "JIPMER", city: "Puducherry", contact: "+91 413 2666 789", types: ["A+", "B+", "O+"] },
+                { name: "Indira Gandhi Govt. General Hospital & PGI", city: "Puducherry", contact: "+91 413 2777 890", types: ["AB+", "O-"] },
+
+                // Punjab
+                { name: "Guru Nanak Dev Hospital", city: "Amritsar", contact: "+91 183 2888 901", types: ["A+", "B+"] },
+                { name: "Civil Hospital", city: "Ludhiana", contact: "+91 161 2999 012", types: ["O+", "A-"] },
+                { name: "Patiala Medical College and Rajindra Hospital", city: "Patiala", contact: "+91 175 2000 123", types: ["B+", "AB+"] },
+                { name: "Guru Gobind Singh Medical College", city: "Faridkot", contact: "+91 1639 2111 234", types: ["O+", "A+"] },
+                { name: "Indian Red Cross Society", city: "Jalandhar", contact: "+91 181 2222 345", types: ["All Types"] },
+                { name: "Civil Hospital", city: "Gurudaspur", contact: "+91 1874 2333 456", types: ["A-", "B-"] },
+                { name: "Civil Hospital", city: "Punjab", contact: "+91 172 2444 567", types: ["O+", "AB+"] },
+
+                // Uttarakhand
+                { name: "Doon Hospital", city: "Dehradun", contact: "+91 135 2555 678", types: ["A+", "B+", "O+"] },
+                { name: "Sobhan Singh Jeena Govt. Base Hospital", city: "Haldwani", contact: "+91 5946 2666 789", types: ["AB+", "O-"] },
+                { name: "SJNSM Govt. Joint Hospital", city: "Roorkee", contact: "+91 1332 2777 890", types: ["A+", "B+"] },
+                { name: "Military Hospital", city: "Dehradun", contact: "+91 135 2888 901", types: ["O+", "A-"] },
+
+                // West Bengal
+                { name: "Chittaranjan National Cancer Institute", city: "Kolkata", contact: "+91 33 2999 0123", types: ["All Types"] },
+                { name: "Haldia Hospital", city: "Midnapur", contact: "+91 3224 2012 345", types: ["A+", "B+"] },
+                { name: "Calcutta National Medical College Hospital", city: "Kolkata", contact: "+91 33 2112 3456", types: ["O+", "AB+"] },
+                { name: "Jalpaiguri District Hospital", city: "Jalpaiguri", contact: "+91 3561 2234 567", types: ["A-", "B-"] },
+                { name: "District Hospital", city: "Balurghat", contact: "+91 3522 2345 678", types: ["O+", "A+"] },
+                { name: "District Hospital", city: "Coochbehar", contact: "+91 3582 2456 789", types: ["B+", "O-"] },
+                { name: "Howrah District Hospital", city: "Howrah", contact: "+91 33 2567 8901", types: ["A+", "B+"] },
+                { name: "Hoogly District Hospital", city: "Hoogly", contact: "+91 33 2678 9012", types: ["O+", "AB+"] },
+                { name: "Birbhum District Hospital", city: "Suri", contact: "+91 3462 2789 012", types: ["A+", "O-"] },
+                { name: "Purulia District Hospital", city: "Purulia", contact: "+91 3252 2890 123", types: ["B+", "A-"] },
+                { name: "GM Hospital", city: "Kalyani", contact: "+91 33 2901 2345", types: ["O+", "AB-"] },
+                { name: "Raiganj District Hospital", city: "Raiganj", contact: "+91 3522 2012 345", types: ["A+", "B+"] },
+                { name: "Tamluk District Hospital", city: "Tamluk", contact: "+91 3228 2123 456", types: ["O+", "A-"] },
+                { name: "ESI Hospital", city: "Maniktala", contact: "+91 33 2234 5678", types: ["B+", "AB+"] },
+
+                // Railway Ministry
+                { name: "Railway Hospital, Byculla", city: "Mumbai (Maharashtra)", contact: "+91 22 2345 6789", types: ["A+", "O+"] },
+                { name: "Northern Railway Hospital", city: "New Delhi", contact: "+91 11 2456 7890", types: ["B+", "O-"] },
+                { name: "Garden Reach Railway Hospital", city: "Kolkata", contact: "+91 33 2567 8901", types: ["A+", "B+"] },
+                { name: "Kanchrapara Rly. Hospital", city: "West Bengal", contact: "+91 33 2678 9012", types: ["O+", "AB+"] },
+                { name: "BR Singh Railway Hospital", city: "Kolkata", contact: "+91 33 2789 0123", types: ["A-", "B-"] },
+                { name: "Kharagpur Railway Hospital", city: "Midnapore", contact: "+91 3222 2890 123", types: ["O+", "A+"] },
+                { name: "Howrah Railway Hospital", city: "Howrah", contact: "+91 33 2901 2345", types: ["B+", "AB-"] },
+                { name: "Adra Railway Hospital", city: "Purulia", contact: "+91 3251 2012 345", types: ["A+", "O-"] },
+                { name: "K.C. Hospital CLW", city: "Chittaranjan (Burdwan)", contact: "+91 3471 2123 456", types: ["O+", "B+"] },
+                { name: "Central Railway Hospital", city: "Bhusawal (Maharashtra)", contact: "+91 2582 2234 567", types: ["A+", "AB+"] },
+                { name: "South Central Railway Hospital", city: "Guntakul (A.P.)", contact: "+91 8552 2345 678", types: ["O+", "A-"] },
+                { name: "South Central Railway Hospital", city: "Secunderabad (A.P.)", contact: "+91 40 2456 7890", types: ["B+", "O-"] },
+                { name: "Railway Hospital", city: "Vijayawada (A.P.)", contact: "+91 866 2567 890", types: ["A+", "B+"] },
+                { name: "Central Hospital, N.F. Railway", city: "Maligaon (Assam)", contact: "+91 361 2678 901", types: ["O+", "AB+"] },
+                { name: "Railway Hospital", city: "Mysore (Karnataka)", contact: "+91 821 2789 012", types: ["A-", "B-"] },
+                { name: "SC Railway Hospital", city: "Hubli (Karnataka)", contact: "+91 836 2890 123", types: ["O+", "A+"] },
+
+                // Defence Ministry
+                { name: "Armed Forces Medical College", city: "Pune (Maharashtra)", contact: "+91 20 2901 2345", types: ["All Types"] },
+                { name: "92 Base Hospital", city: "Srinagar (Jammu & Kashmir)", contact: "+91 194 2012 345", types: ["A+", "B+", "O+"] },
+                { name: "Armed Forces Transfusion Centre", city: "Delhi Cantt", contact: "+91 11 2123 4567", types: ["O+", "A-"] },
+                { name: "Military Hospital", city: "Allahabad (U.P.)", contact: "+91 532 2234 567", types: ["B+", "AB+"] },
+                { name: "Military Hospital", city: "Meerut (U.P.)", contact: "+91 121 2345 678", types: ["O+", "A+"] },
+                { name: "Military Hospital", city: "Jhansi (U.P.)", contact: "+91 510 2456 789", types: ["A-", "B-"] },
+                { name: "Military Hospital", city: "Agra Cantt (U.P.)", contact: "+91 562 2567 890", types: ["O+", "AB+"] },
+                { name: "Military Hospital", city: "Bareilly (U.P.)", contact: "+91 581 2678 901", types: ["A+", "B+"] },
+                { name: "7 Air Force Hospital", city: "Kanpur (U.P.)", contact: "+91 512 2789 012", types: ["O+", "A-"] },
+                { name: "12 Air Force Hospital", city: "Gorakhpur (U.P.)", contact: "+91 551 2890 123", types: ["B+", "O-"] },
+                { name: "INS Jeevanthi", city: "South Goa", contact: "+91 832 2901 234", types: ["A+", "B+"] },
+                { name: "Military Hospital", city: "Jabalpur (M.P.)", contact: "+91 761 2012 345", types: ["O+", "AB+"] },
+                { name: "Indian Naval Hospital", city: "Vishakapatnam (A.P.)", contact: "+91 891 2123 456", types: ["A-", "B-"] },
+                { name: "Military Hospital, Trimulgiri", city: "Secunderabad (A.P.)", contact: "+91 40 2234 5678", types: ["O+", "A+"] },
+                { name: "Military Hospital, Golconda", city: "Hyderabad (A.P.)", contact: "+91 40 2345 6789", types: ["B+", "O-"] },
+                { name: "155 Base Hospital", city: "Tezpur (Assam)", contact: "+91 3712 2456 789", types: ["A+", "B+"] },
+                { name: "151 Base Hospital", city: "Gauhati (Assam)", contact: "+91 361 2567 890", types: ["O+", "AB+"] }
+            ];
+
+            // Filter banks based on location input
+            const matched = mockBanks.filter(bank => 
+                // Check if the input matches the city or the state mentioned in the city field (e.g., "Mumbai (Maharashtra)")
+                bank.city.toLowerCase().includes(location) || 
+                // Handle searches for states by checking if city matches major cities in that state
+                (location === "andhra pradesh" && ["hyderabad", "kurnool", "vishakapatnam", "chittoor", "vijayawada", "cuddapah", "machilipatnam", "eluru", "ananthapur"].includes(bank.city.toLowerCase())) ||
+                (location === "kerala" && ["trivandrum", "ernakulum", "calicut", "kottayam", "thrissur", "alappuzha", "pariyaram", "kollam", "thycaud", "manjeri", "kozhikode", "cannanore", "trichur", "perinthalmanna", "palghat"].includes(bank.city.toLowerCase())) ||
+                (location === "lakshadweep" && bank.city.toLowerCase() === "lakshadweep") ||
+                (location === "madhya pradesh" && ["indore", "bhopal", "gwalior", "rewa", "jabalpur", "ujjain", "sagar", "chhindwada", "barwani", "khargone", "vidisha", "shahdol", "mandsaur", "ratlam"].includes(bank.city.toLowerCase())) ||
+                (location === "maharashtra" && ["pune", "ahmednagar", "solapur", "nasik", "sangli", "thane", "satara", "akola", "ullhasnagar", "mumbai", "nanded"].includes(bank.city.toLowerCase())) ||
+                (location === "manipur" && bank.city.toLowerCase() === "imphal") ||
+                (location === "meghalaya" && bank.city.toLowerCase() === "shillong") ||
+                (location === "mizoram" && ["aizwal", "lunglei"].includes(bank.city.toLowerCase())) ||
+                (location === "nagaland" && ["kohima", "dimapur", "mokokchung", "mon", "phek", "wokha", "zunheboto", "tuensang"].includes(bank.city.toLowerCase())) ||
+                (location === "odisha" && ["bhubaneshwar", "cuttack", "angul", "berhampur", "burla", "puri", "nawangapur", "balasore", "keonjhar", "rourkela", "patnagarh"].includes(bank.city.toLowerCase())) ||
+                (location === "puducherry" && bank.city.toLowerCase() === "puducherry") ||
+                (location === "punjab" && ["amritsar", "ludhiana", "patiala", "faridkot", "jalandhar", "gurudaspur", "punjab"].includes(bank.city.toLowerCase())) ||
+                (location === "uttarakhand" && ["dehradun", "haldwani", "roorkee"].includes(bank.city.toLowerCase())) ||
+                (location === "west bengal" && ["kolkata", "midnapur", "jalpaiguri", "balurghat", "coochbehar", "howrah", "hoogly", "suri", "purulia", "kalyani", "raiganj", "tamluk", "maniktala"].includes(bank.city.toLowerCase())) ||
+                // Handle searches for specific Ministries
+                (location === "railway ministry" && bank.name.includes("Railway Hospital")) ||
+                (location === "defence ministry" && (bank.name.includes("Armed Forces") || bank.name.includes("Military Hospital") || bank.name.includes("Air Force Hospital") || bank.name.includes("INS Jeevanthi") || bank.name.includes("Indian Naval Hospital")))
+            );
+
+            if (!location) {
+                resultDiv.innerHTML = "<p style='color:red;'>Please enter a location.</p>";
+                return;
+            }
+
+            if (matched.length === 0) {
+                resultDiv.innerHTML = "<p>No blood banks found in that location.</p>";
+                return;
+            }
+
+            // Generate HTML for matched banks, including a thematic icon
+            resultDiv.innerHTML = matched.map(bank => `
+                <div class="bank-card">
+                    <i class="fas fa-hand-holding-medical result-icon"></i> 
+                    <div>
+                        <h3>${bank.name}</h3>
+                        <p><strong>Location:</strong> ${bank.city}</p>
+                        <p><strong>Contact:</strong> ${bank.contact}</p>
+                        <p><strong>Available Blood Types:</strong> ${bank.types.join(", ")}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+    </script>
+</body>
+</html>

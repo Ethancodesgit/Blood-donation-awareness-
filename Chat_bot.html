@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blood Buddy – FAQ Chatbot</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #054563;
+      margin: 0;
+      padding: 30px;
+      color: #1f1f1f;
+    }
+    .chat-container {
+      max-width: 780px;
+      margin: auto;
+      background: #fc0202;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #041841;
+    }
+    #user-input {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      margin-top: 20px;
+      border: 1px solid #495058;
+      border-radius: 10px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+    }
+    #submit-btn, #back-btn {
+      padding: 12px 18px;
+      background-color: #000000;
+      color: rgb(236, 37, 37);
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      margin: 10px 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #submit-btn:hover, #back-btn:hover {
+      background-color: #274b94;
+    }
+    .qna {
+      background: #ffffff;
+      border-left: 4px solid #3366cc;
+      padding: 14px;
+      margin: 16px 0;
+      border-radius: 10px;
+      text-align: left;
+    }
+    .qna p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <h1>🩸 Blood Buddy – FAQ Chatbot</h1>
+    <input type="text" id="user-input" placeholder="Ask a question..." />
+    <button id="submit-btn" onclick="processQuestion()">Ask</button>
+<button id="back-btn" onclick="goToMainSite()">Back to Main Site</button>
+
+    <div id="chat-box"></div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "minimum age to donate blood", a: "You typically need to be at least 18 years old." },
+      { q: "how often can i donate blood", a: "Every 8 weeks or 56 days for whole blood." },
+      { q: "can diabetics donate blood", a: "Yes, if the condition is controlled and not insulin-dependent." },
+       { q: "can i donate on my period", a: "Yes, as long as you're feeling healthy." },
+      { q: "foods to eat before donating", a: "Iron-rich foods like spinach, lentils, red meat, and fruits with vitamin C." },
+      { q: "is blood donation safe", a: "Absolutely! It's a safe and regulated medical process." },
+      { q: "universal donor blood type", a: "O-negative." },
+      { q: "can pregnant women donate", a: "No, pregnancy disqualifies you from donating." },
+      { q: "does donation affect testosterone", a: "Nope! Blood donation doesn't impact hormone levels." },
+      { q: "can i donate with a cold", a: "Wait until you've been symptom-free for at least 2 weeks." },
+      { q: "should i fast before donating", a: "No—eat a good meal and stay hydrated." },
+      { q: "what happens to donated blood", a: "It's separated into components and sent to hospitals." },
+      { q: "can i donate after surgery", a: "Typically after full recovery and medical clearance." },
+      { q: "does it hurt to donate blood", a: "Just a brief pinch from the needle—most donors feel fine." },
+      { q: "can smokers donate blood", a: "Yes, but avoid smoking for several hours before and after." },
+      { q: "how much blood is taken", a: "About one pint (470 mL)." },
+      { q: "can people with high bp donate", a: "If it’s controlled and within safe limits—yes." },
+      { q: "can i donate while on meds", a: "Depends on the medication. Consult your donation center." },
+      { q: "most needed blood type", a: "O-negative, since it’s compatible with all other types." },
+      { q: "can i donate if i’m tired", a: "Rest first. It’s best to be fully healthy before donating." },
+      { q: "is blood tested before use", a: "Yes—every unit is screened for infections like HIV and hepatitis." },
+      { q: "can i donate with anemia", a: "No—healthy hemoglobin levels are required." },
+      { q: "how long does donation take", a: "About 10–15 minutes, excluding prep and post-care." },
+      { q: "can athletes donate blood", a: "Yes—just avoid training for 24 hours afterward." },
+      { q: "can vegetarians donate blood", a: "Yes—ensure your iron levels are good." },
+      { q: "why do hospitals need blood", a: "It's vital for surgeries, trauma, cancer, and more." },
+      { q: "can i donate with asthma", a: "Yes—if you’re symptom-free and not having an attack." },
+      { q: "can blood donation help the heart", a: "Possibly! It may reduce iron stores, which some research links to heart health." },
+      { q: "what is plasma", a: "Plasma is the liquid part of your blood—used for burn and shock patients." },
+      { q: "can i donate plasma only", a: "Yes—through a special process called apheresis." },
+      { q: "do i get anything for donating", a: "Centers may offer refreshments, T-shirts, or thank-you notes." },
+      { q: "can i donate if underweight", a: "No—minimum weight is usually 50 kg (110 lbs)." },
+      { q: "can i donate with a tattoo", a: "Yes—if it’s more than 6 months old and done hygienically." },
+      { q: "how long do platelets last", a: "Only about 5 days—so platelet donations are in high demand." },
+      { q: "can i donate blood abroad", a: "Yes—if you meet local guidelines." },
+      { q: "can blood help with iron overload", a: "Yes—some patients undergo therapeutic donation for that." },
+      { q: "are donors notified if rejected", a: "Yes—usually privately and with explanation." },
+      { q: "how is blood stored", a: "Red cells refrigerated, plasma frozen, platelets kept at room temp." },
+      { q: "can blood be reused", a: "No—unused blood is safely discarded after expiry." },
+      { q: "can teens donate blood", a: "Yes—usually from age 17 or 18 with consent and weight requirement." },
+      { q: "what is a blood bank", a: "A facility that stores and distributes donated blood." },
+      { q: "what’s in a donor screening", a: "Questions about health, travel, lifestyle, and recent illness." },
+      { q: "does blood carry dna", a: "Yes—white cells contain genetic material." },
+      { q: "how long to wait after illness", a: "Usually 14–28 days after recovery." },
+      { q: "can i donate with a sore throat", a: "No—wait until you’re symptom-free." },
+      { q: "are donations anonymous", a: "Yes—your identity is confidential and protected." },
+      { q: "how many lives does one donation save", a: "Up to three—blood is split into components to help multiple people." },
+      { q: "is blood matched before transfusion", a: "Absolutely—crossmatching ensures safe compatibility." },
+       { q: "are donations anonymous", a: "Yes—your identity is confidential and protected." },
+{ q: "how many lives does one donation save", a: "Up to three—blood is split into components to help multiple people." },
+{ q: "is blood matched before transfusion", a: "Absolutely—crossmatching ensures safe compatibility." },
+{ q: "can you donate while breastfeeding", a: "Not recommended—wait until you're done lactating." },
+{ q: "does blood donation affect heart rate", a: "Temporarily, yes—it may cause a slight drop immediately after donation." },
+{ q: "can i donate if i have allergies", a: "Yes, if your allergies are mild and under control." },
+{ q: "how often can i donate platelets", a: "About every 7 days, up to 24 times a year." },
+{ q: "what is hemoglobin level requirement", a: "Usually at least 12.5 g/dL for women and 13.0 g/dL for men." },
+{ q: "can i donate with low blood pressure", a: "Not if it's too low—you need to meet the minimum threshold to donate safely." },
+{ q: "is there an age limit for donation", a: "Some centers allow donation up to age 65–70 if you're healthy, but it varies." },
+{ q: "can i donate blood with covid history", a: "Yes—after you've fully recovered and completed the waiting period, usually 14–28 days." },
+{ q: "can i donate if i had dengue", a: "Yes—after at least 6 months post-recovery and clearance by the donation center." },
+{ q: "can cancer survivors donate blood", a: "Usually not—cancer history may disqualify you, but it depends on type and treatment." },
+{ q: "can i donate if i feel weak", a: "It's best to wait until you're fully healthy—being well nourished and rested is key." },
+{ q: "how do i prepare for donation", a: "Eat iron-rich food, stay hydrated, avoid alcohol, and get a good night's rest." },
+{ q: "how much iron is lost during donation", a: "You lose about 200 to 250 mg of iron per blood donation." },
+{ q: "can i donate if i have hepatitis history", a: "No—hepatitis B or C history usually disqualifies you from donating blood." },
+{ q: "what is crossmatching", a: "Crossmatching is lab testing that ensures donor and recipient blood are compatible." },
+{ q: "can donation affect blood pressure", a: "Temporarily—it may cause a slight drop. Drink fluids and rest post-donation." },
+{ q: "can i donate if i feel dizzy often", a: "No—recurrent dizziness may indicate an underlying issue, so consult your doctor first." },
+{ q: "hello", a: "Hello! Ready to chat about blood donation? I’ve got answers at the ready." },
+{ q: "hey", a: "Hey! Let's talk blood—ask away!" },
+{ q: "hi", a: "Hey there! 👋 I’m Blood Buddy—your friendly FAQ chatbot. Ask me anything about blood donation!" },
+{ q: "can i donate blood with high cholesterol", a: "Yes—as long as your overall health is good and you're not on disqualifying medications." },
+{ q: "can i donate blood with thyroid problems", a: "Yes—if your condition is stable and you're feeling well." },
+{ q: "can i donate if i have anxiety", a: "Yes—if you're feeling calm and healthy at the time of donation." },
+{ q: "can i donate blood while fasting", a: "Not recommended—your body needs fuel and hydration before donation." },
+{ q: "can i donate if i've traveled recently", a: "It depends on the region and risk—some countries may trigger a temporary deferral." },
+{ q: "can i donate if i take birth control", a: "Yes—birth control doesn’t affect blood donation eligibility." },
+{ q: "can i donate blood with piercings", a: "Yes—if it's been over 6 months and was done hygienically." },
+{ q: "how is blood separated", a: "By centrifuge—components like plasma, platelets, and red cells are isolated for different uses." },
+{ q: "how long is donated blood usable", a: "Red cells last 42 days, platelets only 5, and plasma can be frozen up to a year." },
+{ q: "can i donate if i have cold sores", a: "Yes—if you’re otherwise healthy and not in an active outbreak." },
+{ q: "does blood donation affect stamina", a: "Temporarily—you may feel slightly tired after donating but recover quickly with rest." },
+{ q: "can i donate if i'm vegetarian", a: "Absolutely—just make sure your iron levels are sufficient." },
+{ q: "does blood donation hurt", a: "Only a quick needle pinch—most donors say it’s easier than expected." },
+{ q: "can blood be donated during menstruation", a: "Yes—if you feel healthy and aren’t experiencing anemia or weakness." },
+{ q: "can i donate blood after vaccination", a: "Yes—typically after 2 days if no side effects. Some vaccines may require a longer wait." },
+
+      { q: "can you donate while breastfeeding", a: "Not recommended—wait until you're done lactating." }
+    ];
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.cancel(); // ensures voices are ready
+      const voices = speechSynthesis.getVoices();
+      const sweetMaleVoice = voices.find(v =>
+        v.name.includes("Google UK English Male") ||
+        v.name.includes("Microsoft David") ||
+        (v.gender === "male" && v.lang.startsWith("en"))
+      );
+      if (sweetMaleVoice) {
+        utterance.voice = sweetMaleVoice;
+      }
+      utterance.lang = 'en-US';
+      speechSynthesis.speak(utterance);
+    }
+
+    function processQuestion() {
+      const userInput = document.getElementById("user-input").value.trim().toLowerCase();
+      const chatBox = document.getElementById("chat-box");
+      let bestMatch = null;
+
+      for (const item of questions) {
+        const q = item.q.toLowerCase();
+        if (userInput.includes(q) || q.includes(userInput)) {
+          bestMatch = item;
+          break;
+        }
+      }
+
+      const replyDiv = document.createElement("div");
+      replyDiv.className = "qna";
+
+      if (bestMatch) {
+        replyDiv.innerHTML = `
+          <p><strong>You asked:</strong> ${bestMatch.q}</p>
+          <p><strong>Blood Buddy says:</strong> ${bestMatch.a}</p>
+        `;
+        speak(bestMatch.a);
+      } else {
+        const fallback = "Hmm, I'm not sure about that yet—but I'm learning fast!";
+        replyDiv.innerHTML = `
+          <p><strong>You asked:</strong> ${userInput}</p>
+          <p><strong>Blood Buddy says:</strong> ${fallback}</p>
+        `;
+        speak(fallback);
+      }
+
+      chatBox.prepend(replyDiv);
+      document.getElementById("user-input").value = "";
+    }
+
+    function goToMainSite() {
+  window.location.href = "index.html";
+}
+
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = () => {};
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
